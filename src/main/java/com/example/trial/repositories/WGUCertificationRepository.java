@@ -13,8 +13,8 @@ public interface WGUCertificationRepository extends CrudRepository<WGUCertificat
     public List<WGUCertification> getAll();
     @Query("SELECT c FROM WGUCertification c WHERE c.id = :id")
     public WGUCertification getById(int id);
-    @Query("SELECT c FROM WGUCertification c WHERE c.expDate > current date ")
+    @Query("SELECT c FROM WGUCertification c WHERE c.expDate > current date OR c.expDate is NULL ")
     public List<WGUCertification> getAllCurrent();
-    @Query("SELECT c FROM WGUCertification c WHERE c.expDate <= current date ")
+    @Query("SELECT c FROM WGUCertification c WHERE c.expDate <= current date AND c.expDate is NOT NULL ")
     public List<WGUCertification> getAllExpired();
 }
