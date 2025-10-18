@@ -1,6 +1,7 @@
 package com.example.trial.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "wgu_classes")
@@ -104,5 +105,18 @@ public class WGUClass {
 
     @Column(name = "certification")
     boolean certification;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "degree_id")
+    @JsonBackReference
+    private Degree degree;
+
+    public Degree getDegree() {
+        return degree;
+    }
+
+    public void setDegree(Degree degree) {
+        this.degree = degree;
+    }
 
 }
